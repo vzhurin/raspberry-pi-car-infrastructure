@@ -9,6 +9,9 @@
         groups:
           - gpio
           - input
+          - video
+          - plugdev
+          - i2c
         append: yes
       become: true
 
@@ -60,4 +63,20 @@
     - ansible.builtin.systemd:
         enabled: true
         name: car
+      become: true
+
+    - ansible.builtin.package:
+        name: ustreamer
+        state: present
+        use: apt
+
+    - ansible.builtin.template:
+        src: "{{ playbook_dir }}/../systemd/cam.service.j2"
+        dest: "/etc/systemd/system/cam.service"
+        mode: "{{ file_mode }}"
+      become: true
+
+    - ansible.builtin.systemd:
+        enabled: true
+        name: cam
       become: true

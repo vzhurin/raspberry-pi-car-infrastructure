@@ -1,0 +1,13 @@
+[Unit]
+Description=Raspberry PI Cam service
+
+[Service]
+Type=simple
+User={{ service_user }}
+Group={{ service_user }}
+Restart=on-failure
+WorkingDirectory=/
+ExecStart=ustreamer --device=/dev/video{{ cam_device }} --host=0.0.0.0 --port={{ cam_port }} --resolution={{ cam_resolution }}
+
+[Install]
+WantedBy=multi-user.target
